@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ST Pay Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .left-panel {
+            flex: 2;
+        }
+
+        .right-panel {
+            flex: 1;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #1e40af;
+            color: white;
+            padding: 12px 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .table-container {
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 8px 12px;
+            text-align: left;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            background: #dbeafe;
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        .label-cell {
+            background: #f1f5f9;
+            font-weight: 500;
+            color: #334155;
+            width: 60%;
+        }
+
+        .value-cell {
+            background: white;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+
+        .calculated {
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+        .highlight-blue {
+            background: #3b82f6;
+            color: white;
+            font-weight: bold;
+        }
+
+        .highlight-light-blue {
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: #e5e7eb;
+        }
+
+        .column-cell {
+            background: white;
+            padding: 8px 12px;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .bonus-section {
+            background: #f8fafc;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+        }
+
+        .bonus-label {
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .calculate-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .container {
+                margin: 10px;
+            }
+            
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            ST Pay Calculator
+        </div>
+        
+        <div class="main-content">
+            <div class="left-panel">
+                <!-- ST Pay Configuration Section -->
+                <div class="section">
+                    <div class="section-header">For ST Pay to candidates</div>
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <td class="label-cell">Bill Rate (Hourly)</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" step="0.01" placeholder="$"></td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" step="0.01" placeholder="$" readonly></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Client Fee (%)</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" step="0.01" placeholder="%"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Loaded Cost</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" step="0.01" placeholder="%"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">ST Pay Rate</td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" step="0.01" placeholder="$" ></td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" step="0.01" placeholder="$" readonly></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Gross Margin</td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" step="0.01" placeholder="$"></td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" step="0.01" placeholder="$" readonly></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Per Diem/Travelers Section -->
+                <div class="section">
+                    <div class="section-header">Per Diem/Travelers candidates</div>
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <td class="label-cell">Guaranteed Hours (Weekly)</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" placeholder="Hours"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">ST Hours</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" placeholder="Hours"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">OT Hours</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" placeholder="Hours"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">OT Rate</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" step="0.01" placeholder="$"></td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" step="0.01" placeholder="$" readonly></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Taxable w2 Rate</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" step="0.01" placeholder="$"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">W2 ST Pay</td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" step="0.01" placeholder="$" readonly></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Non Taxable/Stipend Rate (50-50)</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" step="0.01" placeholder="$"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Per-Diem (Weekly)</td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" step="0.01" placeholder="$" readonly></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Weekly Gross Pay Section -->
+                <div class="section">
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <td class="highlight-blue">Weekly Gross Pay to candidate(before Taxes)</td>
+                                <td class="highlight-blue"><input type="number" class="input-field" value="" step="0.01" placeholder="$" readonly style="background: #3b82f6; color: white; border: none;"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Contract Duration Section -->
+                <div class="section">
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <td class="label-cell">Contract Duration (No. of weeks)</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" placeholder="Weeks"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Orientation Hours</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" placeholder="Hours"></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Orientation Hourly Cost</td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" step="0.01" placeholder="$" readonly></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Payment for Orientation</td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" step="0.01" placeholder="$" readonly></td>
+                                <td class="value-cell"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bonus-section">
+                    <div class="bonus-label">Bonus</div>
+                    <input type="number" class="input-field" value="" placeholder="$" style="width: 150px;">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateValues()">Calculate All Values</button>
+            </div>
+
+            <div class="right-panel">
+                <!-- Total Hours Section -->
+                <div class="section">
+                    <div class="section-header">Total Hours</div>
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <td class="label-cell">Total Hours</td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" placeholder="Hours" readonly></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Unpaid O.Hours</td>
+                                <td class="value-cell"><input type="number" class="input-field" value="" placeholder="Hours"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Remaining hours</td>
+                                <td class="value-cell"><input type="number" class="input-field calculated" value="" placeholder="Hours" readonly></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- During/In Billed Orientation -->
+                <div class="section">
+                    <div class="section-header">During/In Billed Orientation</div>
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <td class="label-cell">BR</td>
+                                <td class="two-column">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">w2 Pay rate</td>
+                                <td class="two-column">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell highlight-light-blue">Gross Margin</td>
+                                <td class="two-column">
+                                    <input type="number" class="input-field calculated column-cell" value="" step="0.01" placeholder="$" readonly>
+                                    <input type="number" class="input-field calculated column-cell" value="" step="0.01" placeholder="$" readonly>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- After Orientation Section -->
+                <div class="section">
+                    <div class="section-header">After Orientation or Without Orientation</div>
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <td class="label-cell">BR</td>
+                                <td class="two-column">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">w2 Pay Rate</td>
+                                <td class="two-column">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Non Taxable</td>
+                                <td class="two-column">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                    <input type="number" class="input-field column-cell" value="" step="0.01" placeholder="$">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Total Rate</td>
+                                <td class="two-column">
+                                    <input type="number" class="input-field calculated column-cell" value="" step="0.01" placeholder="$" readonly>
+                                    <input type="number" class="input-field calculated column-cell" value="" step="0.01" placeholder="$" readonly>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell">Bonus</td>
+                                <td class="two-column">
+                                    <input type="number" class="input-field calculated column-cell" value="" step="0.01" placeholder="$" readonly>
+                                    <input type="number" class="input-field calculated column-cell" value="" step="0.01" placeholder="$" readonly>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label-cell highlight-light-blue">Gross Margin</td>
+                                <td class="two-column">
+                                    <input type="number" class="input-field calculated column-cell" value="" step="0.01" placeholder="$" readonly>
+                                    <input type="number" class="input-field calculated column-cell" value="" step="0.01" placeholder="$" readonly>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js">
+       function calculateValues() {
+            // Get input values
+            const billRate1 = parseFloat(document.querySelectorAll('.input-field')[0].value) || 0;
+            const billRate2 = parseFloat(document.querySelectorAll('.input-field')[1].value) || 0;
+            const clientFee = parseFloat(document.querySelectorAll('.input-field')[2].value) || 0;
+            const guaranteedHours = parseFloat(document.querySelectorAll('.input-field')[3].value) || 0;
+            const stHours = parseFloat(document.querySelectorAll('.input-field')[4].value) || 0;
+            const otHours = parseFloat(document.querySelectorAll('.input-field')[5].value) || 0;
+            const otRate = parseFloat(document.querySelectorAll('.input-field')[6].value) || 0;
+            const taxableW2Rate = parseFloat(document.querySelectorAll('.input-field')[7].value) || 0;
+            const nonTaxableRate = parseFloat(document.querySelectorAll('.input-field')[8].value) || 0;
+            const contractWeeks = parseFloat(document.querySelectorAll('.input-field')[9].value) || 0;
+            const orientationHours = parseFloat(document.querySelectorAll('.input-field')[10].value) || 0;
+            const bonus = parseFloat(document.querySelectorAll('.input-field')[11].value) || 0;
+
+            // Calculate ST Pay Rate (simplified calculation)
+            const stPayRate1 = (billRate1 * 0.85 - clientFee).toFixed(2);
+            const stPayRate2 = (billRate2 * 0.85).toFixed(2);
+            
+            // Calculate W2 ST Pay
+            const w2StPay = (taxableW2Rate * guaranteedHours).toFixed(2);
+            
+            // Calculate Per-
+            const perDiem = (nonTaxableRate * guaranteedHours).toFixed(2);
+            
+            // Calculate Weekly Gross Pay
+            const weeklyGrossPay = (parseFloat(w2StPay) + parseFloat(perDiem) + (otRate * otHours)).toFixed(2);
+            
+            // Calculate Gross Margins (simplified)
+            const grossMargin1 = (billRate1 - taxableW2Rate - nonTaxableRate - clientFee).toFixed(2);
+            const grossMargin2 = (billRate2 - taxableW2Rate - nonTaxableRate).toFixed(2);
+
+            // Update calculated fields
+            const calculatedCells = document.querySelectorAll('.calculated');
+            calculatedCells[0].textContent = `$${stPayRate1}`;
+            calculatedCells[1].textContent = `$${stPayRate2}`;
+            calculatedCells[2].textContent = `$${grossMargin1}`;
+            calculatedCells[3].textContent = `$${w2StPay}`;
+            calculatedCells[4].textContent = `$${perDiem}`;
+            calculatedCells[5].textContent = `$${weeklyGrossPay}`;
+            calculatedCells[6].textContent = guaranteedHours;
+            calculatedCells[7].textContent = guaranteedHours;
+            calculatedCells[8].textContent = `$0.00`;
+            calculatedCells[9].textContent = `$75.25`;
+            calculatedCells[10].textContent = `$75.25`;
+            calculatedCells[11].textContent = `$${grossMargin1}`;
+
+            alert('Calculations completed! This is a demo - connect to Python backend for full functionality.');
+        }
+
+        // Add event listeners for real-time calculation
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('change', calculateValues);
+        }); 
+    </script>
+</body>
+</html>
